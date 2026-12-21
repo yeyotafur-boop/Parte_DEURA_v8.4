@@ -10,6 +10,55 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Parte Geonumérico DEURA | iPhone</title>
 
+  <!-- Protección de Atrás instalada antes de cargar bibliotecas externas -->
+  <script>
+    (function () {
+      if (!window.history || typeof window.history.pushState !== 'function') return;
+
+      window.__deuraAllowExitNavigation = false;
+      window.__deuraExitBackPending = false;
+
+      function armEarlyExitGuard() {
+        try {
+          const state = window.history.state;
+          if (state && state.deuraExitGuard === true) return;
+          const guardState = state && typeof state === 'object'
+            ? Object.assign({}, state, { deuraExitGuard: true })
+            : { deuraExitGuard: true };
+          window.history.pushState(guardState, '', window.location.href);
+        } catch (error) {
+          // La aplicación conserva su respaldo beforeunload cuando el historial no esté disponible.
+        }
+      }
+
+      armEarlyExitGuard();
+      window.addEventListener('popstate', function () {
+        if (window.__deuraAllowExitNavigation) return;
+        try {
+          const state = window.history.state;
+          const guardState = state && typeof state === 'object'
+            ? Object.assign({}, state, { deuraExitGuard: true })
+            : { deuraExitGuard: true };
+          window.history.pushState(guardState, '', window.location.href);
+        } catch (error) {
+          // El respaldo nativo de navegación sigue activo.
+        }
+
+        if (typeof window.__deuraShowExitWarning === 'function') {
+          window.__deuraShowExitWarning();
+        } else {
+          window.__deuraExitBackPending = true;
+        }
+      });
+
+      window.addEventListener('pageshow', function () {
+        if (!window.__deuraAllowExitNavigation) armEarlyExitGuard();
+      });
+
+      window.__deuraEarlyExitGuardReady = true;
+    })();
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- ExcelJS 4.4.0 para lectura y escritura preservando estilos, notas y fórmulas -->
@@ -774,6 +823,27 @@
       <div class="flex gap-2.5 justify-end">
         <button onclick="closeConfirmModal()" class="m3-tap px-4 h-10 rounded-xl bg-ponal-navyLight hover:bg-slate-200 text-ponal-navy font-bold text-xs">Cancelar</button>
         <button id="confirmActionBtn" class="m3-tap px-4 h-10 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmación al intentar salir con el botón/gesto Atrás del dispositivo -->
+  <div id="exitWarningModal" class="fixed inset-0 bg-[#142749]/80 backdrop-blur-xs z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="exitWarningTitle">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 p-5 space-y-4 animate-slide-up">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="exitWarningTitle" class="font-black text-ponal-navy text-base">¿Está seguro que quiere salir del sistema?</h3>
+          <p class="text-xs text-slate-500 mt-1">Seleccione “No” para continuar recolectando información.</p>
+        </div>
+      </div>
+      <div class="flex gap-2.5 justify-end">
+        <button type="button" onclick="cancelExitFromApp()" class="m3-tap px-5 h-11 rounded-xl bg-ponal-green hover:bg-ponal-greenDark text-white font-bold text-sm">No</button>
+        <button type="button" onclick="confirmExitFromApp()" class="m3-tap px-5 h-11 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow">Sí</button>
       </div>
     </div>
   </div>
@@ -2270,6 +2340,110 @@
       m.classList.add('hidden');
       m.classList.remove('flex');
     }
+
+    // Protección reforzada de salida: Atrás del smartphone + confirmación nativa del navegador.
+    let exitWarningOpen = false;
+    let allowExitNavigation = false;
+    let exitConfirmationInitialized = false;
+
+    function openExitWarning() {
+      if (exitWarningOpen) return;
+      const modal = document.getElementById('exitWarningModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      exitWarningOpen = true;
+    }
+
+    function closeExitWarning() {
+      const modal = document.getElementById('exitWarningModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      exitWarningOpen = false;
+    }
+
+    function cancelExitFromApp() {
+      // La entrada protectora permanece activa y la recolección continúa normalmente.
+      window.__deuraExitBackPending = false;
+      closeExitWarning();
+    }
+
+    function confirmExitFromApp() {
+      // Guarda una última copia antes de permitir la salida.
+      saveState();
+      allowExitNavigation = true;
+      window.__deuraAllowExitNavigation = true;
+      closeExitWarning();
+      // Omite la entrada protectora y abandona la página actual.
+      window.history.go(-2);
+    }
+
+    function ensureExitHistoryGuard() {
+      if (!window.history || typeof window.history.pushState !== 'function') return false;
+      try {
+        const currentState = window.history.state;
+        if (currentState && currentState.deuraExitGuard === true) return true;
+        const guardState = currentState && typeof currentState === 'object'
+          ? { ...currentState, deuraExitGuard: true }
+          : { deuraExitGuard: true };
+        window.history.pushState(guardState, '', window.location.href);
+        return true;
+      } catch (error) {
+        console.warn('No se pudo activar la protección de salida:', error);
+        return false;
+      }
+    }
+
+    function setupExitConfirmation() {
+      if (exitConfirmationInitialized) return;
+      exitConfirmationInitialized = true;
+
+      // Con el script de cabecera ya se intercepta Atrás antes de cargar recursos externos.
+      // Este bloque queda como respaldo en navegadores sin ese primer manejador.
+      if (!window.__deuraEarlyExitGuardReady) {
+        ensureExitHistoryGuard();
+        window.addEventListener('popstate', () => {
+          if (allowExitNavigation) return;
+          try {
+            const currentState = window.history.state;
+            const guardState = currentState && typeof currentState === 'object'
+              ? { ...currentState, deuraExitGuard: true }
+              : { deuraExitGuard: true };
+            window.history.pushState(guardState, '', window.location.href);
+          } catch (error) {
+            console.warn('No se pudo restablecer la protección de salida:', error);
+          }
+          openExitWarning();
+        });
+        window.addEventListener('pageshow', () => {
+          if (!allowExitNavigation) ensureExitHistoryGuard();
+        });
+      } else {
+        ensureExitHistoryGuard();
+      }
+
+      // Conecta el manejador temprano con el cuadro de diálogo ya disponible en el DOM.
+      window.__deuraShowExitWarning = openExitWarning;
+      if (window.__deuraExitBackPending) {
+        window.__deuraExitBackPending = false;
+        openExitWarning();
+      }
+
+      // Último respaldo para cierres/recargas que no generen popstate.
+      // En ese caso Chrome/Safari muestran su diálogo nativo, cuyo texto controla el navegador.
+      window.addEventListener('beforeunload', (event) => {
+        saveState();
+        if (allowExitNavigation || window.__deuraAllowExitNavigation) return;
+        event.preventDefault();
+        event.returnValue = '';
+        return '';
+      });
+
+      // Refuerza el guardado al pasar la página a segundo plano o abandonar el documento.
+      window.addEventListener('pagehide', () => saveState());
+    }
+
+    // Activación temprana: no depende de que terminen de cargar Chrome/las bibliotecas externas.
+    setupExitConfirmation();
 
     let toastTimeout = null;
     function showToast(msg) {
