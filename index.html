@@ -402,7 +402,7 @@
           <svg class="w-4 h-4 text-ponal-green shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
           </svg>
-          <span id="templateStatusText" class="font-semibold truncate">Plantilla oficial PARTE DEURA.xlsx integrada (Fórmulas activas) • 22 UNIDADES</span>
+          <span id="templateStatusText" class="font-semibold truncate">Plantilla oficial PARTE DEURA.xlsx integrada (Fórmulas activas) • 29 UNIDADES</span>
         </div>
       </div>
     </section>
@@ -442,7 +442,7 @@
         <div>
           <div class="text-[10px] font-bold text-ponal-navy leading-tight">Unidades Reportadas</div>
           <div class="flex items-baseline justify-between gap-1 mt-0.5">
-            <div id="kpiProgressText" class="text-lg sm:text-xl font-black font-mono tabular-nums text-ponal-navy leading-tight">0 / 22</div>
+            <div id="kpiProgressText" class="text-lg sm:text-xl font-black font-mono tabular-nums text-ponal-navy leading-tight">0 / 29</div>
             <span id="kpiProgressPct" class="text-[11px] font-extrabold font-mono text-[#78A600]">0%</span>
           </div>
         </div>
@@ -463,7 +463,7 @@
         </div>
 
         <div class="flex gap-1.5 overflow-x-auto pb-0.5">
-          <button onclick="setUnitFilter('ALL')" data-filter="ALL" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-bold bg-ponal-green text-white shrink-0">Todas (22)</button>
+          <button onclick="setUnitFilter('ALL')" data-filter="ALL" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-bold bg-ponal-green text-white shrink-0">Todas (29)</button>
           <button onclick="setUnitFilter('PENDING')" data-filter="PENDING" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-semibold bg-white text-ponal-navy border border-slate-200 hover:bg-slate-50 shrink-0">Pendientes</button>
           <button onclick="setUnitFilter('DONE')" data-filter="DONE" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-semibold bg-white text-ponal-navy border border-slate-200 hover:bg-slate-50 shrink-0">Reportadas</button>
           <button onclick="setUnitFilter('MISSING')" data-filter="MISSING" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-semibold bg-white text-ponal-navy border border-slate-200 hover:bg-slate-50 shrink-0">Con Faltantes</button>
@@ -496,7 +496,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-black text-ponal-navy">Parte Consolidado para WhatsApp</h2>
-            <p class="text-xs text-slate-500">Incluye totales generales y discriminación completa de las 12 novedades</p>
+            <p class="text-xs text-slate-500">Incluye totales generales y discriminación completa de las 18 novedades</p>
           </div>
 
           <label class="inline-flex items-center gap-2 px-3.5 h-10 rounded-xl bg-ponal-navyLight hover:bg-slate-200 border border-slate-300 cursor-pointer select-none transition">
@@ -774,7 +774,7 @@
         <div class="space-y-1.5">
           <div class="font-black text-ponal-navy text-sm">📊 Cargar y exportar Excel:</div>
           <p>Usa <strong>Cargar .XLSX</strong> para seleccionar el archivo desde la app Archivos del iPhone. Al generar el parte, toca <strong>Compartir / Guardar en Archivos</strong> y selecciona Archivos, WhatsApp u otra aplicación disponible.</p>
-          <p>La aplicación conserva las <strong>22 unidades</strong>, sus 12 novedades, las fórmulas de totales y faltantes, y las hojas/estilos del Excel cargado.</p>
+          <p>La aplicación conserva las <strong>29 unidades</strong>, sus 18 novedades, las fórmulas de totales y faltantes, y las hojas/estilos del Excel cargado.</p>
           <p>Los datos se guardan en el almacenamiento local del navegador. Safari, Chrome y el navegador interno de WhatsApp pueden mantener datos separados; exporta el Excel para tener una copia de respaldo.</p>
         </div>
         <p class="text-slate-500">Se requiere conexión a internet para cargar las bibliotecas externas de la aplicación.</p>
@@ -855,48 +855,203 @@
   </div>
 
   <script>
-    const UNITS_CONFIG = [
-      // ESPECIALIDADES (Filas 9 - 18, orden alfabético)
-      { id: 'DINCO',   name: 'DINCO',   group: 'ESPECIALIDADES', row: 9 },
-      { id: 'DIRAN',   name: 'DIRAN',   group: 'ESPECIALIDADES', row: 10 },
-      { id: 'DISAN',   name: 'DISAN',   group: 'ESPECIALIDADES', row: 11 },
-      { id: 'GAULA',   name: 'GAULA',   group: 'ESPECIALIDADES', row: 12 },
-      { id: 'POLFA',   name: 'POLFA',   group: 'ESPECIALIDADES', row: 13 },
-      { id: 'SECAR',   name: 'SECAR',   group: 'ESPECIALIDADES', row: 14 },
-      { id: 'SEPRO',   name: 'SEPRO',   group: 'ESPECIALIDADES', row: 15 },
-      { id: 'SETRA',   name: 'SETRA',   group: 'ESPECIALIDADES', row: 16 },
-      { id: 'SIJIN',   name: 'SIJIN',   group: 'ESPECIALIDADES', row: 17 },
-      { id: 'SIPOL',   name: 'SIPOL',   group: 'ESPECIALIDADES', row: 18 },
-      // PLANA MAYOR (Filas 19 - 30, orden alfabético)
-      { id: 'AREAD',   name: 'AREAD',   group: 'PLANA MAYOR',    row: 19 },
-      { id: 'AUXPO',   name: 'AUXPO',   group: 'PLANA MAYOR',    row: 20 },
-      { id: 'CODIN',   name: 'CODIN',   group: 'PLANA MAYOR',    row: 21 },
-      { id: 'COEST',   name: 'COEST',   group: 'PLANA MAYOR',    row: 22 },
-      { id: 'DERHU',   name: 'DERHU',   group: 'PLANA MAYOR',    row: 23 },
-      { id: 'GUTAH',   name: 'GUTAH',   group: 'PLANA MAYOR',    row: 24 },
-      { id: 'MSPOT',   name: 'MSPOT',   group: 'PLANA MAYOR',    row: 25 },
-      { id: 'OAC',     name: 'OAC',     group: 'PLANA MAYOR',    row: 26 },
-      { id: 'PLANE',   name: 'PLANE',   group: 'PLANA MAYOR',    row: 27 },
-      { id: 'SEGUR',   name: 'SEGUR',   group: 'PLANA MAYOR',    row: 28 },
-      { id: 'TELEM',   name: 'TELEM',   group: 'PLANA MAYOR',    row: 29 },
-      { id: 'UNDEJ',   name: 'UNDEJ',   group: 'PLANA MAYOR',    row: 30 }
+    function excelColumnName(columnNumber) {
+      let n = Number(columnNumber);
+      let name = '';
+      while (n > 0) {
+        const remainder = (n - 1) % 26;
+        name = String.fromCharCode(65 + remainder) + name;
+        n = Math.floor((n - 1) / 26);
+      }
+      return name;
+    }
+
+    function excelColumnNumber(columnName) {
+      let number = 0;
+      for (const char of String(columnName).toUpperCase()) {
+        number = number * 26 + char.charCodeAt(0) - 64;
+      }
+      return number;
+    }
+
+    const UNIT_DEFINITIONS = [
+      // ESPECIALIDADES (orden alfabético)
+      { id: 'DINCO', name: 'DINCO', group: 'ESPECIALIDADES' },
+      { id: 'DIRAN', name: 'DIRAN', group: 'ESPECIALIDADES' },
+      { id: 'DISAN', name: 'DISAN', group: 'ESPECIALIDADES' },
+      { id: 'GAULA', name: 'GAULA', group: 'ESPECIALIDADES' },
+      { id: 'POLFA', name: 'POLFA', group: 'ESPECIALIDADES' },
+      { id: 'SECAR', name: 'SECAR', group: 'ESPECIALIDADES' },
+      { id: 'SEPRO', name: 'SEPRO', group: 'ESPECIALIDADES' },
+      { id: 'SETRA', name: 'SETRA', group: 'ESPECIALIDADES' },
+      { id: 'SIJIN', name: 'SIJIN', group: 'ESPECIALIDADES' },
+      { id: 'SIPOL', name: 'SIPOL', group: 'ESPECIALIDADES' },
+      // PLANA MAYOR (orden alfabético; GUGED se incluye una sola vez)
+      { id: 'AOS', name: 'AOS', group: 'PLANA MAYOR' },
+      { id: 'AREAD', name: 'AREAD', group: 'PLANA MAYOR' },
+      { id: 'ASJUR', name: 'ASJUR', group: 'PLANA MAYOR' },
+      { id: 'AUXPO', name: 'AUXPO', group: 'PLANA MAYOR' },
+      { id: 'CAD', name: 'CAD', group: 'PLANA MAYOR' },
+      { id: 'CIEPS', name: 'CIEPS', group: 'PLANA MAYOR' },
+      { id: 'CODIN', name: 'CODIN', group: 'PLANA MAYOR' },
+      { id: 'COEST', name: 'COEST', group: 'PLANA MAYOR' },
+      { id: 'DERHU', name: 'DERHU', group: 'PLANA MAYOR' },
+      { id: 'GUGED', name: 'GUGED', group: 'PLANA MAYOR' },
+      { id: 'GUTAH', name: 'GUTAH', group: 'PLANA MAYOR' },
+      { id: 'MSPOT', name: 'MSPOT', group: 'PLANA MAYOR' },
+      { id: 'OAC', name: 'OAC', group: 'PLANA MAYOR' },
+      { id: 'PLANE', name: 'PLANE', group: 'PLANA MAYOR' },
+      { id: 'SEGUR', name: 'SEGUR', group: 'PLANA MAYOR' },
+      { id: 'SUMEC', name: 'SUMEC', group: 'PLANA MAYOR' },
+      { id: 'TELEM', name: 'TELEM', group: 'PLANA MAYOR' },
+      { id: 'UNDEJ', name: 'UNDEJ', group: 'PLANA MAYOR' },
+      { id: 'UNIPEP', name: 'UNIPEP', group: 'PLANA MAYOR' }
     ];
 
-    const NOVEDADES_CONFIG = [
-      { key: 'calamidad',         label: 'Calamidad',            cols: ['L',  'M',  'N',  'O'] },
-      { key: 'cita_medica',       label: 'Cita médica',          cols: ['P',  'Q',  'R',  'S'] },
-      { key: 'comision',          label: 'Comisión de estudios', cols: ['T',  'U',  'V',  'W'] },
-      { key: 'comision_servicio', label: 'Comisión de servicio', cols: ['X',  'Y',  'Z',  'AA'] },
-      { key: 'en_servicio',       label: 'En servicio',          cols: ['AB', 'AC', 'AD', 'AE'] },
-      { key: 'excusados',         label: 'Excusados',            cols: ['AF', 'AG', 'AH', 'AI'] },
-      { key: 'franquicia',        label: 'Franquicia',           cols: ['AJ', 'AK', 'AL', 'AM'] },
-      { key: 'otro',              label: 'Otro',                 cols: ['AN', 'AO', 'AP', 'AQ'] },
-      { key: 'permiso',           label: 'Permiso especial',     cols: ['AR', 'AS', 'AT', 'AU'] },
-      { key: 'primer_turno',      label: 'Primer turno',         cols: ['AV', 'AW', 'AX', 'AY'] },
-      { key: 'suspension',        label: 'Suspensión',           cols: ['AZ', 'BA', 'BB', 'BC'] },
-      { key: 'vacaciones',        label: 'Vacaciones',           cols: ['BD', 'BE', 'BF', 'BG'] },
-      { key: 'permiso_fin_ano',    label: 'Permiso Fin de Año',   cols: ['BH', 'BI', 'BJ', 'BK'] }
+    const UNIT_DATA_START_ROW = 9;
+    const UNITS_CONFIG = UNIT_DEFINITIONS.map((unit, index) => ({ ...unit, row: UNIT_DATA_START_ROW + index }));
+    const SPECIALTIES_COUNT = UNIT_DEFINITIONS.filter(unit => unit.group === 'ESPECIALIDADES').length;
+    const LAST_UNIT_ROW = UNIT_DATA_START_ROW + UNITS_CONFIG.length - 1;
+    const TOTAL_ROW = LAST_UNIT_ROW + 1;
+
+    const NOVEDADES_DEFINITIONS = [
+      { key: 'calamidad',         label: 'Calamidad' },
+      { key: 'cita_medica',       label: 'Cita médica' },
+      { key: 'comision',          label: 'Comisión de estudios' },
+      { key: 'comision_servicio', label: 'Comisión de servicio' },
+      { key: 'disponible_oficina',label: 'Disponible en oficina' },
+      { key: 'en_servicio',       label: 'En servicio' },
+      { key: 'excusados',         label: 'Excusados' },
+      { key: 'franquicia',        label: 'Franquicia' },
+      { key: 'horario_flexible',  label: 'Horario flexible' },
+      { key: 'ley_maria',         label: 'Ley María' },
+      { key: 'otro',              label: 'Otro' },
+      { key: 'permiso',           label: 'Permiso especial' },
+      { key: 'permiso_fin_ano',   label: 'Permiso Fin de Año' },
+      { key: 'primer_turno',      label: 'Primer turno' },
+      { key: 'proceso_retiro',    label: 'Proceso de retiro' },
+      { key: 're_tardado',        label: 'Re-tardado' },
+      { key: 'suspension',        label: 'Suspensión' },
+      { key: 'vacaciones',        label: 'Vacaciones' }
     ];
+
+    const NOVEDADES_CONFIG = NOVEDADES_DEFINITIONS
+      .slice()
+      .sort((a, b) => a.label.localeCompare(b.label, 'es', { sensitivity: 'base' }))
+      .map((novelty, index) => {
+        const firstColumn = 12 + index * 4; // Las novedades comienzan en la columna L.
+        return {
+          ...novelty,
+          cols: Array.from({ length: 4 }, (_, rankIndex) => excelColumnName(firstColumn + rankIndex))
+        };
+      });
+
+    const TOTAL_NOV_COLS = Array.from(
+      { length: 4 },
+      (_, index) => excelColumnName(12 + NOVEDADES_CONFIG.length * 4 + index)
+    );
+    const FALTANTES_COLS = Array.from(
+      { length: 4 },
+      (_, index) => excelColumnName(16 + NOVEDADES_CONFIG.length * 4 + index)
+    );
+    const LAST_DATA_COL = FALTANTES_COLS[3];
+    const LAST_DATA_COL_NUMBER = excelColumnNumber(LAST_DATA_COL);
+    const ALL_DATA_COLS = Array.from(
+      { length: LAST_DATA_COL_NUMBER - 3 },
+      (_, index) => excelColumnName(index + 4)
+    );
+
+    const LEGACY_NOVEDADES_KEYS = [
+      'calamidad', 'cita_medica', 'comision', 'comision_servicio', 'en_servicio', 'excusados',
+      'franquicia', 'otro', 'permiso', 'primer_turno', 'suspension', 'vacaciones'
+    ];
+
+    function normalizeExcelHeader(value) {
+      if (value && typeof value === 'object') {
+        if (typeof value.text === 'string') value = value.text;
+        else if (Array.isArray(value.richText)) value = value.richText.map(part => part.text || '').join('');
+        else if (value.result !== undefined) value = value.result;
+      }
+      return String(value ?? '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    function buildSourceNovedadColumnMap(sheet) {
+      const labelToKey = new Map(NOVEDADES_CONFIG.map(item => [normalizeExcelHeader(item.label), item.key]));
+      const columnMap = {};
+      for (let column = 12; column <= (sheet.columnCount || LAST_DATA_COL_NUMBER); column++) {
+        const header = normalizeExcelHeader(sheet.getCell(7, column).value);
+        const noveltyKey = labelToKey.get(header);
+        if (noveltyKey && !columnMap[noveltyKey]) {
+          columnMap[noveltyKey] = Array.from({ length: 4 }, (_, rankIndex) => excelColumnName(column + rankIndex));
+        }
+      }
+
+      // Respaldo para plantillas antiguas cuyos encabezados de novedades no estén rotulados.
+      if (Object.keys(columnMap).length === 0) {
+        LEGACY_NOVEDADES_KEYS.forEach((key, index) => {
+          const firstColumn = 12 + index * 4;
+          columnMap[key] = Array.from({ length: 4 }, (_, rankIndex) => excelColumnName(firstColumn + rankIndex));
+        });
+      }
+      return columnMap;
+    }
+
+    function buildSourceUnitRowMap(sheet) {
+      const knownUnits = new Map(UNIT_DEFINITIONS.map(unit => [normalizeExcelHeader(unit.name), unit.id]));
+      const rowMap = {};
+      for (let rowNumber = UNIT_DATA_START_ROW; rowNumber <= (sheet.rowCount || UNIT_DATA_START_ROW); rowNumber++) {
+        const sourceUnitName = normalizeExcelHeader(sheet.getCell(`C${rowNumber}`).value);
+        const unitId = knownUnits.get(sourceUnitName);
+        if (unitId && rowMap[unitId] === undefined) rowMap[unitId] = rowNumber;
+      }
+      return rowMap;
+    }
+
+    function findTotalNovedadesColumn(sheet) {
+      for (let column = 1; column <= (sheet.columnCount || LAST_DATA_COL_NUMBER); column++) {
+        if (normalizeExcelHeader(sheet.getCell(7, column).value) === 'total novedades') return column;
+      }
+      return null;
+    }
+
+    function findTemplateTotalRow(sheet) {
+      for (let rowNumber = 1; rowNumber <= (sheet.rowCount || 1); rowNumber++) {
+        if (normalizeExcelHeader(sheet.getCell(`C${rowNumber}`).value) === 'total') return rowNumber;
+      }
+      return null;
+    }
+
+    function ensureWorksheetDimensions(sheet) {
+      const targetTotalColumn = 12 + NOVEDADES_CONFIG.length * 4;
+      const existingTotalColumn = findTotalNovedadesColumn(sheet);
+      let totalColumn = existingTotalColumn;
+      if (!totalColumn && (sheet.columnCount || 0) < LAST_DATA_COL_NUMBER) {
+        totalColumn = 60; // BH: ubicación de totales en la plantilla oficial anterior.
+      }
+      if (totalColumn && totalColumn < targetTotalColumn) {
+        const missingColumns = targetTotalColumn - totalColumn;
+        sheet.spliceColumns(totalColumn, 0, ...Array.from({ length: missingColumns }, () => []));
+      }
+
+      let totalRow = findTemplateTotalRow(sheet);
+      if (!totalRow && (sheet.rowCount || 0) >= 31) {
+        const row31HasData = sheet.getRow(31).hasValues;
+        if (row31HasData) totalRow = 31;
+      }
+      if (totalRow && totalRow < TOTAL_ROW) {
+        const missingRows = TOTAL_ROW - totalRow;
+        sheet.insertRows(totalRow, Array.from({ length: missingRows }, () => []), 'i');
+      }
+    }
+
+    function safeUnmergeCells(sheet, range) {
+      try { sheet.unMergeCells(range); } catch (error) { /* El rango puede no estar combinado en esta versión. */ }
+    }
 
     const RANKS_EF_DISP = [
       { idx: 0, code: 'OF', name: 'Oficiales' },
@@ -910,25 +1065,6 @@
       { idx: 1, code: 'ME', name: 'Mandos Ejecutivos' },
       { idx: 2, code: 'PT', name: 'Patrulleros' },
       { idx: 3, code: 'AP', name: 'Auxiliares de Policía' }
-    ];
-
-    const ALL_DATA_COLS = [
-      'D','E','F','G',
-      'H','I','J','K',
-      'L','M','N','O',
-      'P','Q','R','S',
-      'T','U','V','W',
-      'X','Y','Z','AA',
-      'AB','AC','AD','AE',
-      'AF','AG','AH','AI',
-      'AJ','AK','AL','AM',
-      'AN','AO','AP','AQ',
-      'AR','AS','AT','AU',
-      'AV','AW','AX','AY',
-      'AZ','BA','BB','BC',
-      'BD','BE','BF','BG',
-      'BH','BI','BJ','BK',
-      'BL','BM','BN','BO'
     ];
 
     const STORAGE_KEY = 'deura_parte_state_v3';
@@ -1491,11 +1627,14 @@
         return;
       }
 
+      let visibleNoveltyCardIndex = 0;
       NOVEDADES_CONFIG.forEach(nov => {
         if (!wizardActiveNovedades.has(nov.key)) return;
         const vals = wizardDraft.novedades[nov.key];
         const card = document.createElement('div');
-        card.className = 'bg-white border-2 border-[#F5C2C2] rounded-2xl p-3.5 shadow-xs space-y-3 animate-slide-up';
+        const noveltyBackground = visibleNoveltyCardIndex % 2 === 0 ? 'bg-white' : 'bg-slate-100';
+        visibleNoveltyCardIndex++;
+        card.className = `${noveltyBackground} border-2 border-[#F5C2C2] rounded-2xl p-3.5 shadow-xs space-y-3 animate-slide-up`;
 
         let inputsHtml = '';
         RANKS_NOV.forEach(r => {
@@ -1702,7 +1841,7 @@
       UNITS_CONFIG.forEach((u, uIdx) => {
         const uData = appState.units[u.id];
         const m = computeUnitMetrics(uData);
-        const rowBottomClass = uIdx === 9 ? 'cell-block-b' : 'cell-inner-b';
+        const rowBottomClass = uIdx === SPECIALTIES_COUNT - 1 ? 'cell-block-b' : 'cell-inner-b';
 
         bodyRows += `<tr onclick="openWizard('${u.id}')" class="hover:bg-ponal-greenLight/80 cursor-pointer transition-colors">`;
         bodyRows += `<td class="sticky-col bg-white font-black text-ponal-navy px-3 py-1.5 cell-block-r ${rowBottomClass} shadow-[2px_0_4px_rgba(0,0,0,0.06)]">${u.name}</td>`;
@@ -1907,28 +2046,41 @@
           showToast('No se encontró la hoja principal en el Excel');
           return;
         }
-        uploadedExcelBuffer = buffer;
-        uploadedExcelFileName = file.name;
+
+        // Primero se reconocen los encabezados de la plantilla recibida, antes de ampliarla.
+        // Así se conservan los valores aunque las categorías nuevas cambien de columna.
+        const sourceNovedadColumns = buildSourceNovedadColumnMap(sheet);
+        const sourceUnitRows = buildSourceUnitRowMap(sheet);
+        ensureWorksheetDimensions(sheet);
+
+        const getNum = (row, colLetter) => {
+          const val = row.getCell(colLetter).value;
+          if (val === null || val === undefined || val === '') return 0;
+          if (typeof val === 'object' && val.result !== undefined) return Number(val.result) || 0;
+          return Number(val) || 0;
+        };
 
         UNITS_CONFIG.forEach(u => {
-          const row = sheet.getRow(u.row);
-          const getNum = (colLetter) => {
-            const val = row.getCell(colLetter).value;
-            if (val === null || val === undefined || val === '') return 0;
-            if (typeof val === 'object' && val.result !== undefined) return Number(val.result) || 0;
-            return Number(val) || 0;
-          };
-          const ef = ['D', 'E', 'F', 'G'].map(getNum);
-          const disp = ['H', 'I', 'J', 'K'].map(getNum);
+          const sourceRowNumber = sourceUnitRows[u.id];
+          if (!sourceRowNumber) {
+            appState.units[u.id] = createEmptyUnitRecord();
+            return;
+          }
+          const row = sheet.getRow(sourceRowNumber);
+          const ef = ['D', 'E', 'F', 'G'].map(col => getNum(row, col));
+          const disp = ['H', 'I', 'J', 'K'].map(col => getNum(row, col));
           const novs = {};
           const novComments = {};
           let hasAnyData = sumArray(ef) > 0 || sumArray(disp) > 0;
+
           NOVEDADES_CONFIG.forEach(n => {
-            const vals = n.cols.map(getNum);
+            const sourceCols = sourceNovedadColumns[n.key];
+            const vals = sourceCols ? sourceCols.map(col => getNum(row, col)) : [0, 0, 0, 0];
             novs[n.key] = vals;
             novComments[n.key] = '';
             if (sumArray(vals) > 0) hasAnyData = true;
           });
+
           appState.units[u.id] = {
             reported: hasAnyData,
             efectiva: hasAnyData ? ef : [null, null, null, null],
@@ -1940,9 +2092,14 @@
           };
         });
 
+        // Se guarda en memoria la plantilla ya ampliada para que la exportación conserve
+        // su diseño y disponga de columnas/filas para las nuevas novedades y unidades.
+        uploadedExcelBuffer = await workbook.xlsx.writeBuffer();
+        uploadedExcelFileName = file.name;
+
         saveState();
         refreshAllUI();
-        document.getElementById('templateStatusText').textContent = `Plantilla cargada: ${file.name} (Fórmulas preservadas) • 22 UNIDADES`;
+        document.getElementById('templateStatusText').textContent = `Plantilla cargada: ${file.name} (Fórmulas preservadas) • ${UNITS_CONFIG.length} UNIDADES`;
         showToast(`Archivo ${file.name} cargado con éxito`);
       } catch (err) {
         console.error('Error procesando Excel:', err);
@@ -2034,9 +2191,11 @@
           sheet = workbook.getWorksheet('Sheet1') || workbook.worksheets[0];
         } else {
           sheet = workbook.addWorksheet('Sheet1');
-          buildOfficialTemplateFromScratch(sheet);
         }
 
+        if (!sheet) throw new Error('No se encontró la hoja principal para exportar.');
+        // La plantilla subida ya quedó ampliada al cargarla; no se vuelven a insertar filas/columnas.
+        buildOfficialTemplateFromScratch(sheet);
         sheet.views = [{ showGridLines: true }];
         sheet.getCell('D5').value = formatDisplayDate(appState.date);
 
@@ -2047,108 +2206,128 @@
           right: { style: 'thin', color: { argb: 'FF64748B' } }
         };
 
-        UNITS_CONFIG.forEach((u, uIdx) => {
-          const r = u.row;
-          const uData = appState.units[u.id];
-          const m = computeUnitMetrics(uData);
-          const isGroupDivider = uIdx === 9;
+        const applyCellBorder = (cell, isBlockEnd, isGroupDivider) => {
+          cell.border = {
+            top: thinBorder.top,
+            left: thinBorder.left,
+            bottom: isGroupDivider ? { style: 'medium', color: { argb: 'FF0F172A' } } : thinBorder.bottom,
+            right: isBlockEnd ? { style: 'medium', color: { argb: 'FF0F172A' } } : thinBorder.right
+          };
+        };
 
-          const applyCellBorder = (cell, isBlockEnd) => {
-            cell.border = {
-              top: thinBorder.top,
-              left: thinBorder.left,
-              bottom: isGroupDivider ? { style: 'medium', color: { argb: 'FF0F172A' } } : thinBorder.bottom,
-              right: isBlockEnd ? { style: 'medium', color: { argb: 'FF0F172A' } } : thinBorder.right
-            };
+        UNITS_CONFIG.forEach((unit, unitIndex) => {
+          const rowNumber = unit.row;
+          const unitData = appState.units[unit.id];
+          const metrics = computeUnitMetrics(unitData);
+          const isGroupDivider = unitIndex === SPECIALTIES_COUNT - 1;
+
+          const unitNameCell = sheet.getCell(`C${rowNumber}`);
+          unitNameCell.value = unit.name;
+          unitNameCell.font = { name: 'Arial', size: 10, bold: true };
+          unitNameCell.alignment = { horizontal: 'center', vertical: 'middle' };
+          unitNameCell.border = {
+            top: thinBorder.top,
+            bottom: isGroupDivider ? { style: 'medium', color: { argb: 'FF0F172A' } } : thinBorder.bottom,
+            left: { style: 'medium', color: { argb: 'FF0F172A' } },
+            right: { style: 'medium', color: { argb: 'FF0F172A' } }
           };
 
-          ['D', 'E', 'F', 'G'].forEach((col, idx) => {
-            const cell = sheet.getCell(`${col}${r}`);
-            cell.value = m.ef[idx];
-            applyCellBorder(cell, idx === 3);
+          ['D', 'E', 'F', 'G'].forEach((column, index) => {
+            const cell = sheet.getCell(`${column}${rowNumber}`);
+            cell.value = metrics.ef[index];
+            applyCellBorder(cell, index === 3, isGroupDivider);
           });
 
-          ['H', 'I', 'J', 'K'].forEach((col, idx) => {
-            const cell = sheet.getCell(`${col}${r}`);
-            cell.value = m.disp[idx];
-            applyCellBorder(cell, idx === 3);
+          ['H', 'I', 'J', 'K'].forEach((column, index) => {
+            const cell = sheet.getCell(`${column}${rowNumber}`);
+            cell.value = metrics.disp[index];
+            applyCellBorder(cell, index === 3, isGroupDivider);
           });
 
-          NOVEDADES_CONFIG.forEach(n => {
-            const vals = uData.novedades[n.key] || [0, 0, 0, 0];
-            n.cols.forEach((col, idx) => {
-              const cell = sheet.getCell(`${col}${r}`);
-              const numVal = Number(vals[idx]) || 0;
-              cell.value = numVal === 0 ? null : numVal;
-              applyCellBorder(cell, idx === 3);
+          NOVEDADES_CONFIG.forEach(novelty => {
+            const values = unitData.novedades[novelty.key] || [0, 0, 0, 0];
+            novelty.cols.forEach((column, index) => {
+              const cell = sheet.getCell(`${column}${rowNumber}`);
+              const numericValue = Number(values[index]) || 0;
+              cell.value = numericValue === 0 ? null : numericValue;
+              cell.font = { name: 'Arial', size: 10 };
+              cell.alignment = { horizontal: 'center', vertical: 'middle' };
+              cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } };
+              applyCellBorder(cell, index === 3, isGroupDivider);
             });
 
-            const commentText = (uData.novedadComments && uData.novedadComments[n.key])
-              ? String(uData.novedadComments[n.key]).trim().slice(0, 100)
+            const commentText = (unitData.novedadComments && unitData.novedadComments[novelty.key])
+              ? String(unitData.novedadComments[novelty.key]).trim().slice(0, 100)
               : '';
-            const firstNovCell = sheet.getCell(`${n.cols[0]}${r}`);
-            if (n.key === 'otro') {
+            const firstNoveltyCell = sheet.getCell(`${novelty.cols[0]}${rowNumber}`);
+            if (novelty.key === 'otro') {
               const noteParts = [];
-              if (uData.otroDetail && uData.otroDetail.trim() !== '') noteParts.push(`Otro: ${uData.otroDetail.trim()}`);
+              if (unitData.otroDetail && unitData.otroDetail.trim() !== '') noteParts.push(`Otro: ${unitData.otroDetail.trim()}`);
               if (commentText !== '') noteParts.push(`Comentario: ${commentText}`);
-              firstNovCell.note = noteParts.length > 0 ? noteParts.join('\n') : undefined;
+              firstNoveltyCell.note = noteParts.length > 0 ? noteParts.join('\n') : undefined;
             } else {
-              firstNovCell.note = commentText !== '' ? `Comentario: ${commentText}` : undefined;
+              firstNoveltyCell.note = commentText !== '' ? `Comentario: ${commentText}` : undefined;
             }
           });
 
-          const cellBH = sheet.getCell(`BH${r}`);
-          cellBH.value = { formula: `=L${r}+P${r}+T${r}+X${r}+AB${r}+AF${r}+AJ${r}+AN${r}+AR${r}+AV${r}+AZ${r}+BD${r}`, result: m.totalNov[0] };
-          applyCellBorder(cellBH, false);
+          // Totaliza TODAS las novedades, incluidas las agregadas después de la plantilla original.
+          TOTAL_NOV_COLS.forEach((column, rankIndex) => {
+            const cell = sheet.getCell(`${column}${rowNumber}`);
+            const sumReferences = NOVEDADES_CONFIG.map(novelty => `${novelty.cols[rankIndex]}${rowNumber}`).join('+');
+            cell.value = { formula: `=${sumReferences}`, result: metrics.totalNov[rankIndex] };
+            cell.font = { name: 'Arial', size: 10 };
+            cell.alignment = { horizontal: 'center', vertical: 'middle' };
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFCE4D6' } };
+            applyCellBorder(cell, rankIndex === 3, isGroupDivider);
+          });
 
-          const cellBI = sheet.getCell(`BI${r}`);
-          cellBI.value = { formula: `=M${r}+Q${r}+U${r}+Y${r}+AC${r}+AG${r}+AK${r}+AO${r}+AS${r}+AW${r}+BA${r}+BE${r}`, result: m.totalNov[1] };
-          applyCellBorder(cellBI, false);
-
-          const cellBJ = sheet.getCell(`BJ${r}`);
-          cellBJ.value = { formula: `=N${r}+R${r}+V${r}+Z${r}+AD${r}+AH${r}+AL${r}+AP${r}+AT${r}+AX${r}+BB${r}+BF${r}`, result: m.totalNov[2] };
-          applyCellBorder(cellBJ, false);
-
-          const cellBK = sheet.getCell(`BK${r}`);
-          cellBK.value = { formula: `=O${r}+S${r}+W${r}+AA${r}+AE${r}+AI${r}+AM${r}+AQ${r}+AU${r}+AY${r}+BC${r}+BG${r}`, result: m.totalNov[3] };
-          applyCellBorder(cellBK, true);
-
-          const cellBL = sheet.getCell(`BL${r}`);
-          cellBL.value = { formula: `=D${r}-(H${r}+BH${r})`, result: m.faltantes[0] };
-          applyCellBorder(cellBL, false);
-
-          const cellBM = sheet.getCell(`BM${r}`);
-          cellBM.value = { formula: `=E${r}-(I${r}+BI${r})`, result: m.faltantes[1] };
-          applyCellBorder(cellBM, false);
-
-          const cellBN = sheet.getCell(`BN${r}`);
-          cellBN.value = { formula: `=F${r}-(J${r}+BJ${r})`, result: m.faltantes[2] };
-          applyCellBorder(cellBN, false);
-
-          const cellBO = sheet.getCell(`BO${r}`);
-          cellBO.value = { formula: `=G${r}-(K${r}+BK${r})`, result: m.faltantes[3] };
-          applyCellBorder(cellBO, true);
+          FALTANTES_COLS.forEach((column, rankIndex) => {
+            const cell = sheet.getCell(`${column}${rowNumber}`);
+            const effectiveColumn = ['D', 'E', 'F', 'G'][rankIndex];
+            const availableColumn = ['H', 'I', 'J', 'K'][rankIndex];
+            cell.value = {
+              formula: `=${effectiveColumn}${rowNumber}-(${availableColumn}${rowNumber}+${TOTAL_NOV_COLS[rankIndex]}${rowNumber})`,
+              result: metrics.faltantes[rankIndex]
+            };
+            cell.font = { name: 'Arial', size: 10 };
+            cell.alignment = { horizontal: 'center', vertical: 'middle' };
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8CBAD' } };
+            applyCellBorder(cell, rankIndex === 3, isGroupDivider);
+          });
         });
 
         const totals = computeGlobalTotals();
-        ALL_DATA_COLS.forEach((col, idx) => {
-          const cell = sheet.getCell(`${col}31`);
-          let cachedSum = 0;
-          if (['D','E','F','G'].includes(col)) cachedSum = totals.ef[['D','E','F','G'].indexOf(col)];
-          else if (['H','I','J','K'].includes(col)) cachedSum = totals.disp[['H','I','J','K'].indexOf(col)];
-          else if (['BH','BI','BJ','BK'].includes(col)) cachedSum = totals.nov[['BH','BI','BJ','BK'].indexOf(col)];
-          else if (['BL','BM','BN','BO'].includes(col)) cachedSum = totals.faltantes[['BL','BM','BN','BO'].indexOf(col)];
-          else {
-            const novObj = NOVEDADES_CONFIG.find(n => n.cols.includes(col));
-            if (novObj) cachedSum = totals.byNovedad[novObj.key][novObj.cols.indexOf(col)];
-          }
-          cell.value = { formula: `=SUM(${col}9:${col}30)`, result: cachedSum };
-          const isBlockEnd = (idx + 1) % 4 === 0;
+        const cachedSumsByColumn = new Map();
+        ['D', 'E', 'F', 'G'].forEach((column, index) => cachedSumsByColumn.set(column, totals.ef[index]));
+        ['H', 'I', 'J', 'K'].forEach((column, index) => cachedSumsByColumn.set(column, totals.disp[index]));
+        NOVEDADES_CONFIG.forEach(novelty => {
+          novelty.cols.forEach((column, index) => cachedSumsByColumn.set(column, totals.byNovedad[novelty.key][index]));
+        });
+        TOTAL_NOV_COLS.forEach((column, index) => cachedSumsByColumn.set(column, totals.nov[index]));
+        FALTANTES_COLS.forEach((column, index) => cachedSumsByColumn.set(column, totals.faltantes[index]));
+
+        sheet.getCell(`C${TOTAL_ROW}`).value = 'TOTAL';
+        sheet.getCell(`C${TOTAL_ROW}`).font = { name: 'Arial', size: 10, bold: true };
+        sheet.getCell(`C${TOTAL_ROW}`).alignment = { horizontal: 'center', vertical: 'middle' };
+        sheet.getCell(`C${TOTAL_ROW}`).border = {
+          top: { style: 'medium', color: { argb: 'FF0F172A' } },
+          bottom: { style: 'medium', color: { argb: 'FF0F172A' } },
+          left: { style: 'medium', color: { argb: 'FF0F172A' } },
+          right: { style: 'medium', color: { argb: 'FF0F172A' } }
+        };
+
+        ALL_DATA_COLS.forEach(column => {
+          const cell = sheet.getCell(`${column}${TOTAL_ROW}`);
+          cell.value = { formula: `=SUM(${column}${UNIT_DATA_START_ROW}:${column}${LAST_UNIT_ROW})`, result: cachedSumsByColumn.get(column) || 0 };
+          cell.font = { name: 'Arial', size: 10, bold: true };
+          cell.alignment = { horizontal: 'center', vertical: 'middle' };
           cell.border = {
             top: { style: 'medium', color: { argb: 'FF0F172A' } },
             bottom: { style: 'medium', color: { argb: 'FF0F172A' } },
             left: thinBorder.left,
-            right: isBlockEnd ? { style: 'medium', color: { argb: 'FF0F172A' } } : thinBorder.right
+            right: (excelColumnNumber(column) - 3) % 4 === 0
+              ? { style: 'medium', color: { argb: 'FF0F172A' } }
+              : thinBorder.right
           };
         });
 
@@ -2172,13 +2351,31 @@
     }
 
     function buildOfficialTemplateFromScratch(sheet) {
-      sheet.views = [{ showGridLines: true }];
-      sheet.mergeCells('C2:BO2');
+      const thinBorder = {
+        top: { style: 'thin', color: { argb: 'FF64748B' } },
+        bottom: { style: 'thin', color: { argb: 'FF64748B' } },
+        left: { style: 'thin', color: { argb: 'FF64748B' } },
+        right: { style: 'thin', color: { argb: 'FF64748B' } }
+      };
+      const mediumBorder = { style: 'medium', color: { argb: 'FF0F172A' } };
+
+      // Elimina las combinaciones del diseño anterior para reconstruir el encabezado
+      // con las 18 novedades y las nuevas columnas de totales/faltantes.
+      ['C2:BO2', 'C2:CM2', 'C3:BO3', 'C3:CM3', 'C7:C8', 'B9:B18', 'B19:B30', `B19:B${LAST_UNIT_ROW}`].forEach(range => safeUnmergeCells(sheet, range));
+      for (let column = 12; column <= LAST_DATA_COL_NUMBER; column += 4) {
+        const first = excelColumnName(column);
+        const last = excelColumnName(column + 3);
+        safeUnmergeCells(sheet, `${first}7:${last}7`);
+      }
+      safeUnmergeCells(sheet, 'D7:G7');
+      safeUnmergeCells(sheet, 'H7:K7');
+
+      sheet.mergeCells(`C2:${LAST_DATA_COL}2`);
       sheet.getCell('C2').value = 'DEPARTAMENTO DE POLICÍA URABÁ';
       sheet.getCell('C2').font = { name: 'Arial', size: 18, bold: true };
       sheet.getCell('C2').alignment = { horizontal: 'center', vertical: 'middle' };
 
-      sheet.mergeCells('C3:BO3');
+      sheet.mergeCells(`C3:${LAST_DATA_COL}3`);
       sheet.getCell('C3').value = 'PARTE GEONUMÉRICO';
       sheet.getCell('C3').font = { name: 'Arial', size: 13, bold: true };
       sheet.getCell('C3').alignment = { horizontal: 'center', vertical: 'middle' };
@@ -2186,107 +2383,117 @@
       sheet.getCell('B5').value = 'FECHA';
       sheet.getCell('B5').font = { name: 'Arial', size: 10, bold: true };
 
-      const thinBorder = {
-        top: { style: 'thin', color: { argb: 'FF64748B' } },
-        bottom: { style: 'thin', color: { argb: 'FF64748B' } },
-        left: { style: 'thin', color: { argb: 'FF64748B' } },
-        right: { style: 'thin', color: { argb: 'FF64748B' } }
-      };
-
       sheet.mergeCells('C7:C8');
-      const uHeader = sheet.getCell('C7');
-      uHeader.value = 'UNIDAD';
-      uHeader.font = { name: 'Arial', size: 10, bold: true };
-      uHeader.alignment = { horizontal: 'center', vertical: 'middle' };
-      uHeader.border = { top: { style: 'medium', color: { argb: 'FF0F172A' } }, bottom: { style: 'medium', color: { argb: 'FF0F172A' } }, left: { style: 'medium', color: { argb: 'FF0F172A' } }, right: { style: 'medium', color: { argb: 'FF0F172A' } } };
+      const unitHeader = sheet.getCell('C7');
+      unitHeader.value = 'UNIDAD';
+      unitHeader.font = { name: 'Arial', size: 10, bold: true };
+      unitHeader.alignment = { horizontal: 'center', vertical: 'middle' };
+      unitHeader.border = { top: mediumBorder, bottom: mediumBorder, left: mediumBorder, right: mediumBorder };
 
       const blocks = [
-        { title: 'FUERZA EFECTIVA',      start: 'D',  end: 'G',  fill: 'FFC6EFCE', subFill: 'FFE2EFDA', ranks: ['OF','ME','PT','AP'] },
-        { title: 'FUERZA DISPONIBLE',    start: 'H',  end: 'K',  fill: 'FFFFEB9C', subFill: 'FFFFF2CC', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Calamidad',            start: 'L',  end: 'O',  fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Cita médica',          start: 'P',  end: 'S',  fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Comisión de estudios', start: 'T',  end: 'W',  fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Comisión de servicio', start: 'X',  end: 'AA', fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'En servicio',          start: 'AB', end: 'AE', fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Excusados',            start: 'AF', end: 'AI', fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Franquicia',           start: 'AJ', end: 'AM', fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Otro:',                start: 'AN', end: 'AQ', fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Permiso especial',     start: 'AR', end: 'AU', fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Primer turno',         start: 'AV', end: 'AY', fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Suspensión',           start: 'AZ', end: 'BC', fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Vacaciones',           start: 'BD', end: 'BG', fill: 'FFFFFFFF', subFill: 'FFFFFFFF', ranks: ['OF','ME','PT','AP'] },
-        { title: 'Total novedades',      start: 'BH', end: 'BK', fill: 'FFFCE4D6', subFill: 'FFFCE4D6', ranks: ['OF','ME','PT','AP'] },
-        { title: 'FALTANTES',            start: 'BL', end: 'BO', fill: 'FFF8CBAD', subFill: 'FFF8CBAD', ranks: ['OF','ME','PT','AP'] }
+        { title: 'FUERZA EFECTIVA', cols: ['D', 'E', 'F', 'G'], fill: 'FFC6EFCE', subFill: 'FFE2EFDA' },
+        { title: 'FUERZA DISPONIBLE', cols: ['H', 'I', 'J', 'K'], fill: 'FFFFEB9C', subFill: 'FFFFF2CC' },
+        ...NOVEDADES_CONFIG.map(novelty => ({ title: novelty.label, cols: novelty.cols, fill: 'FFFFFFFF', subFill: 'FFFFFFFF' })),
+        { title: 'Total novedades', cols: TOTAL_NOV_COLS, fill: 'FFFCE4D6', subFill: 'FFFCE4D6' },
+        { title: 'FALTANTES', cols: FALTANTES_COLS, fill: 'FFF8CBAD', subFill: 'FFF8CBAD' }
       ];
 
-      blocks.forEach((b, bIdx) => {
-        sheet.mergeCells(`${b.start}7:${b.end}7`);
-        const topCell = sheet.getCell(`${b.start}7`);
-        topCell.value = b.title;
+      blocks.forEach(block => {
+        const firstColumn = block.cols[0];
+        const lastColumn = block.cols[3];
+        sheet.mergeCells(`${firstColumn}7:${lastColumn}7`);
+        const topCell = sheet.getCell(`${firstColumn}7`);
+        topCell.value = block.title;
         topCell.font = { name: 'Arial', size: 10, bold: true };
         topCell.alignment = { horizontal: 'center', vertical: 'middle' };
-        topCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: b.fill } };
+        topCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: block.fill } };
 
-        const startIdx = bIdx * 4;
-        b.ranks.forEach((rk, rIdx) => {
-          const colLetter = ALL_DATA_COLS[startIdx + rIdx];
-          const isLastInBlock = rIdx === 3;
-          sheet.getCell(`${colLetter}7`).border = { top: { style: 'medium', color: { argb: 'FF0F172A' } }, bottom: thinBorder.bottom, left: thinBorder.left, right: isLastInBlock ? { style: 'medium', color: { argb: 'FF0F172A' } } : thinBorder.right };
-          const subCell = sheet.getCell(`${colLetter}8`);
-          subCell.value = rk;
-          subCell.font = { name: 'Arial', size: 9, bold: true };
-          subCell.alignment = { horizontal: 'center', vertical: 'middle' };
-          subCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: b.subFill } };
-          subCell.border = { top: thinBorder.top, bottom: { style: 'medium', color: { argb: 'FF0F172A' } }, left: thinBorder.left, right: isLastInBlock ? { style: 'medium', color: { argb: 'FF0F172A' } } : thinBorder.right };
+        block.cols.forEach((column, rankIndex) => {
+          const isBlockEnd = rankIndex === 3;
+          const topHeaderCell = sheet.getCell(`${column}7`);
+          topHeaderCell.border = {
+            top: mediumBorder,
+            bottom: thinBorder.bottom,
+            left: thinBorder.left,
+            right: isBlockEnd ? mediumBorder : thinBorder.right
+          };
+
+          const subHeaderCell = sheet.getCell(`${column}8`);
+          subHeaderCell.value = RANKS_NOV[rankIndex].code;
+          subHeaderCell.font = { name: 'Arial', size: 9, bold: true };
+          subHeaderCell.alignment = { horizontal: 'center', vertical: 'middle' };
+          subHeaderCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: block.subFill } };
+          subHeaderCell.border = {
+            top: thinBorder.top,
+            bottom: mediumBorder,
+            left: thinBorder.left,
+            right: isBlockEnd ? mediumBorder : thinBorder.right
+          };
         });
       });
 
       sheet.mergeCells('B9:B18');
-      const espCell = sheet.getCell('B9');
-      espCell.value = 'ESPECIALIDADES';
-      espCell.font = { name: 'Arial', size: 10, bold: true };
-      espCell.alignment = { horizontal: 'center', vertical: 'middle', textRotation: 90 };
-      espCell.border = { top: { style: 'medium', color: { argb: 'FF0F172A' } }, bottom: { style: 'medium', color: { argb: 'FF0F172A' } }, left: { style: 'medium', color: { argb: 'FF0F172A' } }, right: { style: 'medium', color: { argb: 'FF0F172A' } } };
+      const specialtiesCell = sheet.getCell('B9');
+      specialtiesCell.value = 'ESPECIALIDADES';
+      specialtiesCell.font = { name: 'Arial', size: 10, bold: true };
+      specialtiesCell.alignment = { horizontal: 'center', vertical: 'middle', textRotation: 90 };
+      specialtiesCell.border = { top: mediumBorder, bottom: mediumBorder, left: mediumBorder, right: mediumBorder };
 
-      sheet.mergeCells('B19:B30');
-      const pmCell = sheet.getCell('B19');
-      pmCell.value = 'PLANA MAYOR';
-      pmCell.font = { name: 'Arial', size: 10, bold: true };
-      pmCell.alignment = { horizontal: 'center', vertical: 'middle', textRotation: 90 };
-      pmCell.border = { top: { style: 'medium', color: { argb: 'FF0F172A' } }, bottom: { style: 'medium', color: { argb: 'FF0F172A' } }, left: { style: 'medium', color: { argb: 'FF0F172A' } }, right: { style: 'medium', color: { argb: 'FF0F172A' } } };
+      sheet.mergeCells(`B19:B${LAST_UNIT_ROW}`);
+      const managementCell = sheet.getCell('B19');
+      managementCell.value = 'PLANA MAYOR';
+      managementCell.font = { name: 'Arial', size: 10, bold: true };
+      managementCell.alignment = { horizontal: 'center', vertical: 'middle', textRotation: 90 };
+      managementCell.border = { top: mediumBorder, bottom: mediumBorder, left: mediumBorder, right: mediumBorder };
 
-      UNITS_CONFIG.forEach((u, uIdx) => {
-        const c = sheet.getCell(`C${u.row}`);
-        c.value = u.name;
-        c.font = { name: 'Arial', size: 10, bold: true };
-        c.alignment = { horizontal: 'center', vertical: 'middle' };
-        c.border = { top: thinBorder.top, bottom: uIdx === 9 ? { style: 'medium', color: { argb: 'FF0F172A' } } : thinBorder.bottom, left: { style: 'medium', color: { argb: 'FF0F172A' } }, right: { style: 'medium', color: { argb: 'FF0F172A' } } };
+      UNITS_CONFIG.forEach((unit, unitIndex) => {
+        const isGroupDivider = unitIndex === SPECIALTIES_COUNT - 1;
+        const unitCell = sheet.getCell(`C${unit.row}`);
+        unitCell.value = unit.name;
+        unitCell.font = { name: 'Arial', size: 10, bold: true };
+        unitCell.alignment = { horizontal: 'center', vertical: 'middle' };
+        unitCell.border = {
+          top: thinBorder.top,
+          bottom: isGroupDivider ? mediumBorder : thinBorder.bottom,
+          left: mediumBorder,
+          right: mediumBorder
+        };
 
-        ALL_DATA_COLS.forEach(col => {
-          const cell = sheet.getCell(`${col}${u.row}`);
+        ALL_DATA_COLS.forEach(column => {
+          const cell = sheet.getCell(`${column}${unit.row}`);
           cell.font = { name: 'Arial', size: 10 };
           cell.alignment = { horizontal: 'center', vertical: 'middle' };
-          if (['D','E','F','G'].includes(col)) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2EFDA' } };
-          else if (['H','I','J','K'].includes(col)) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF2CC' } };
-          else if (['BH','BI','BJ','BK'].includes(col)) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFCE4D6' } };
-          else if (['BL','BM','BN','BO'].includes(col)) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8CBAD' } };
+          if (['D', 'E', 'F', 'G'].includes(column)) {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2EFDA' } };
+          } else if (['H', 'I', 'J', 'K'].includes(column)) {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF2CC' } };
+          } else if (TOTAL_NOV_COLS.includes(column)) {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFCE4D6' } };
+          } else if (FALTANTES_COLS.includes(column)) {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8CBAD' } };
+          } else {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } };
+          }
         });
       });
 
-      const totCell = sheet.getCell('C31');
-      totCell.value = 'TOTAL';
-      totCell.font = { name: 'Arial', size: 10, bold: true };
-      totCell.alignment = { horizontal: 'center', vertical: 'middle' };
-      totCell.border = { top: { style: 'medium', color: { argb: 'FF0F172A' } }, bottom: { style: 'medium', color: { argb: 'FF0F172A' } }, left: { style: 'medium', color: { argb: 'FF0F172A' } }, right: { style: 'medium', color: { argb: 'FF0F172A' } } };
+      const totalLabelCell = sheet.getCell(`C${TOTAL_ROW}`);
+      totalLabelCell.value = 'TOTAL';
+      totalLabelCell.font = { name: 'Arial', size: 10, bold: true };
+      totalLabelCell.alignment = { horizontal: 'center', vertical: 'middle' };
+      totalLabelCell.border = { top: mediumBorder, bottom: mediumBorder, left: mediumBorder, right: mediumBorder };
 
-      ALL_DATA_COLS.forEach(col => {
-        const cell = sheet.getCell(`${col}31`);
+      ALL_DATA_COLS.forEach(column => {
+        const cell = sheet.getCell(`${column}${TOTAL_ROW}`);
         cell.font = { name: 'Arial', size: 10, bold: true };
         cell.alignment = { horizontal: 'center', vertical: 'middle' };
       });
 
+      sheet.getColumn('B').width = 3;
       sheet.getColumn('C').width = 14;
-      ALL_DATA_COLS.forEach(col => { sheet.getColumn(col).width = 5.2; });
+      ALL_DATA_COLS.forEach(column => { sheet.getColumn(column).width = 5.2; });
+      sheet.getRow(7).height = 22;
+      sheet.getRow(8).height = 18;
     }
 
     function switchTab(tab) {
@@ -2323,7 +2530,7 @@
     function confirmResetAll() {
       const m = document.getElementById('confirmModal');
       document.getElementById('confirmTitle').textContent = '¿Reiniciar todo el parte?';
-      document.getElementById('confirmMessage').textContent = 'Se borrarán los datos ingresados en las 22 unidades y volverán a cero.';
+      document.getElementById('confirmMessage').textContent = `Se borrarán los datos ingresados en las ${UNITS_CONFIG.length} unidades y volverán a cero.`;
       document.getElementById('confirmActionBtn').onclick = () => {
         UNITS_CONFIG.forEach(u => { appState.units[u.id] = createEmptyUnitRecord(); });
         saveState();
