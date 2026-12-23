@@ -402,7 +402,7 @@
           <svg class="w-4 h-4 text-ponal-green shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
           </svg>
-          <span id="templateStatusText" class="font-semibold truncate">Plantilla oficial PARTE DEURA.xlsx integrada (Fórmulas activas) • 29 UNIDADES</span>
+          <span id="templateStatusText" class="font-semibold truncate">Plantilla oficial PARTE DEURA.xlsx integrada (Fórmulas activas) • 30 UNIDADES</span>
         </div>
       </div>
     </section>
@@ -442,7 +442,7 @@
         <div>
           <div class="text-[10px] font-bold text-ponal-navy leading-tight">Unidades Reportadas</div>
           <div class="flex items-baseline justify-between gap-1 mt-0.5">
-            <div id="kpiProgressText" class="text-lg sm:text-xl font-black font-mono tabular-nums text-ponal-navy leading-tight">0 / 29</div>
+            <div id="kpiProgressText" class="text-lg sm:text-xl font-black font-mono tabular-nums text-ponal-navy leading-tight">0 / 30</div>
             <span id="kpiProgressPct" class="text-[11px] font-extrabold font-mono text-[#78A600]">0%</span>
           </div>
         </div>
@@ -463,7 +463,7 @@
         </div>
 
         <div class="flex gap-1.5 overflow-x-auto pb-0.5">
-          <button onclick="setUnitFilter('ALL')" data-filter="ALL" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-bold bg-ponal-green text-white shrink-0">Todas (29)</button>
+          <button onclick="setUnitFilter('ALL')" data-filter="ALL" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-bold bg-ponal-green text-white shrink-0">Todas (30)</button>
           <button onclick="setUnitFilter('PENDING')" data-filter="PENDING" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-semibold bg-white text-ponal-navy border border-slate-200 hover:bg-slate-50 shrink-0">Pendientes</button>
           <button onclick="setUnitFilter('DONE')" data-filter="DONE" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-semibold bg-white text-ponal-navy border border-slate-200 hover:bg-slate-50 shrink-0">Reportadas</button>
           <button onclick="setUnitFilter('MISSING')" data-filter="MISSING" class="filter-chip m3-tap px-3.5 h-8 rounded-full text-xs font-semibold bg-white text-ponal-navy border border-slate-200 hover:bg-slate-50 shrink-0">Con Faltantes</button>
@@ -496,7 +496,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-black text-ponal-navy">Parte Consolidado para WhatsApp</h2>
-            <p class="text-xs text-slate-500">Incluye totales generales y discriminación completa de las 18 novedades</p>
+            <p class="text-xs text-slate-500">Incluye totales generales y discriminación completa de las 19 novedades</p>
           </div>
 
           <label class="inline-flex items-center gap-2 px-3.5 h-10 rounded-xl bg-ponal-navyLight hover:bg-slate-200 border border-slate-300 cursor-pointer select-none transition">
@@ -774,7 +774,7 @@
         <div class="space-y-1.5">
           <div class="font-black text-ponal-navy text-sm">📊 Cargar y exportar Excel:</div>
           <p>Usa <strong>Cargar .XLSX</strong> para seleccionar el archivo desde la app Archivos del iPhone. Al generar el parte, toca <strong>Compartir / Guardar en Archivos</strong> y selecciona Archivos, WhatsApp u otra aplicación disponible.</p>
-          <p>La aplicación conserva las <strong>29 unidades</strong>, sus 18 novedades, las fórmulas de totales y faltantes, y las hojas/estilos del Excel cargado.</p>
+          <p>La aplicación conserva las <strong>30 unidades</strong>, sus 19 novedades, las fórmulas de totales y faltantes, y las hojas/estilos del Excel cargado.</p>
           <p>Los datos se guardan en el almacenamiento local del navegador. Safari, Chrome y el navegador interno de WhatsApp pueden mantener datos separados; exporta el Excel para tener una copia de respaldo.</p>
         </div>
         <p class="text-slate-500">Se requiere conexión a internet para cargar las bibliotecas externas de la aplicación.</p>
@@ -901,6 +901,7 @@
       { id: 'MSPOT', name: 'MSPOT', group: 'PLANA MAYOR' },
       { id: 'OAC', name: 'OAC', group: 'PLANA MAYOR' },
       { id: 'PLANE', name: 'PLANE', group: 'PLANA MAYOR' },
+      { id: 'POLCO', name: 'POLCO', group: 'PLANA MAYOR' },
       { id: 'SEGUR', name: 'SEGUR', group: 'PLANA MAYOR' },
       { id: 'SUMEC', name: 'SUMEC', group: 'PLANA MAYOR' },
       { id: 'TELEM', name: 'TELEM', group: 'PLANA MAYOR' },
@@ -919,6 +920,7 @@
       { key: 'cita_medica',       label: 'Cita médica' },
       { key: 'comision',          label: 'Comisión de estudios' },
       { key: 'comision_servicio', label: 'Comisión de servicio' },
+      { key: 'cumpleanos',         label: 'Cumpleaños' },
       { key: 'disponible_oficina',label: 'Disponible en oficina' },
       { key: 'en_servicio',       label: 'En servicio' },
       { key: 'excusados',         label: 'Excusados' },
@@ -1632,7 +1634,7 @@
         if (!wizardActiveNovedades.has(nov.key)) return;
         const vals = wizardDraft.novedades[nov.key];
         const card = document.createElement('div');
-        const noveltyBackground = visibleNoveltyCardIndex % 2 === 0 ? 'bg-white' : 'bg-slate-100';
+        const noveltyBackground = visibleNoveltyCardIndex % 2 === 0 ? 'bg-white' : 'bg-slate-200';
         visibleNoveltyCardIndex++;
         card.className = `${noveltyBackground} border-2 border-[#F5C2C2] rounded-2xl p-3.5 shadow-xs space-y-3 animate-slide-up`;
 
@@ -2360,7 +2362,7 @@
       const mediumBorder = { style: 'medium', color: { argb: 'FF0F172A' } };
 
       // Elimina las combinaciones del diseño anterior para reconstruir el encabezado
-      // con las 18 novedades y las nuevas columnas de totales/faltantes.
+      // con las 19 novedades y las nuevas columnas de totales/faltantes.
       ['C2:BO2', 'C2:CM2', 'C3:BO3', 'C3:CM3', 'C7:C8', 'B9:B18', 'B19:B30', `B19:B${LAST_UNIT_ROW}`].forEach(range => safeUnmergeCells(sheet, range));
       for (let column = 12; column <= LAST_DATA_COL_NUMBER; column += 4) {
         const first = excelColumnName(column);
