@@ -1601,7 +1601,8 @@
         wizardDraft.novedadComments[novKey] = '';
         if (novKey === 'otro') wizardDraft.otroDetail = '';
       } else {
-        wizardActiveNovedades.add(novKey);
+        // La novedad recién seleccionada queda al inicio de las tarjetas.
+        wizardActiveNovedades = new Set([novKey, ...wizardActiveNovedades]);
       }
       renderNovedadesChips();
       renderActiveNovedadesCards();
@@ -1630,8 +1631,10 @@
       }
 
       let visibleNoveltyCardIndex = 0;
-      NOVEDADES_CONFIG.forEach(nov => {
-        if (!wizardActiveNovedades.has(nov.key)) return;
+      // El Set conserva el orden de selección: la última novedad agregada se muestra primero.
+      Array.from(wizardActiveNovedades).forEach(novKey => {
+        const nov = NOVEDADES_CONFIG.find(item => item.key === novKey);
+        if (!nov) return;
         const vals = wizardDraft.novedades[nov.key];
         const card = document.createElement('div');
         const noveltyBackground = visibleNoveltyCardIndex % 2 === 0 ? 'bg-white' : 'bg-slate-200';
